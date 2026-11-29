@@ -10,14 +10,16 @@ ft_strdup:
 
 	call	ft_strlen
 	mov	rdi, rax
-	inc	rdi
 
+	inc	rdi
 	call	malloc wrt ..plt
 	test	rax, rax
 	je	.done
 
+	mov	rdi, rax
+	mov	rsi, rbx
 	call	ft_strcpy
-	ret
 
 .done:
+	pop	rbx
 	ret
