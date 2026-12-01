@@ -21,7 +21,5 @@ ft_read:
 	mov	[rax], edx
 	mov	rax, -1
 
-	mov	rsp, rbp
-	pop	rbp
-
+	leave
 	ret
