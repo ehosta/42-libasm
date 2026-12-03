@@ -1,5 +1,6 @@
 global	ft_write
 extern	__errno_location
+section .note.GNU-stack noalloc noexec nowrite progbits
 
 section	.text
 ft_write:

@@ -63,5 +63,6 @@ clean:
 .PHONY: fclean
 fclean: clean
 	@printf "$(PURPLE)❭ Full cleaning project$(RESET)\n"
+	@$(RM) $(NAME)
 
 -include $(DEPS)
