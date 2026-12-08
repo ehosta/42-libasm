@@ -2,7 +2,7 @@ global	ft_strdup
 extern	malloc
 extern	ft_strlen
 extern	ft_strcpy
-section .note.GNU-stack noalloc noexec nowrite progbits
+section	.note.GNU-stack noalloc noexec nowrite progbits
 
 section	.text
 ft_strdup:

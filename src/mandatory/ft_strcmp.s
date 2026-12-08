@@ -1,5 +1,5 @@
 global	ft_strcmp
-section .note.GNU-stack noalloc noexec nowrite progbits
+section	.note.GNU-stack noalloc noexec nowrite progbits
 
 section .text
 ft_strcmp:

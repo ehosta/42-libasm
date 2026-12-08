@@ -1,6 +1,6 @@
 global	ft_read
 extern	__errno_location
-section .note.GNU-stack noalloc noexec nowrite progbits
+section	.note.GNU-stack noalloc noexec nowrite progbits
 
 section	.text
 ft_read:

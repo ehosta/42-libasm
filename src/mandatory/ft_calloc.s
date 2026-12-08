@@ -1,6 +1,6 @@
 global	ft_calloc
 extern	malloc
-section .note.GNU-stack noalloc noexec nowrite progbits
+section	.note.GNU-stack noalloc noexec nowrite progbits
 
 section	.text
 ft_calloc:
@@ -9,6 +9,7 @@ ft_calloc:
 
 	mov	rax, rsi
 	mul	rdi
+	mov	rdi, rax
 	call	malloc wrt ..plt
 	test	rax, rax
 	je	.done
@@ -17,11 +18,14 @@ ft_calloc:
 	xor	rax, rax
 
 .loop:
-	mov	byte [rcx + rax], 0
 	cmp	rax, rdi
-	jl	.done
+	je	.done_bzero
+	mov	byte [rcx + rax], 0
 	add	rax, 1
 	jmp	.loop
+
+.done_bzero:
+	mov	rax, rcx
 
 .done:
 	leave
