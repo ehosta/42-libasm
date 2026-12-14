@@ -5,12 +5,14 @@
 #include <string.h>
 #include <sys/types.h>
 
+#define FUNCTION_COUNT (sizeof(functions) / sizeof(*functions))
+
 static inline __attribute__((always_inline)) bool is_valid(const char *arg)
 {
 	if (strcmp(arg, "mandatory") == 0 || strcmp(arg, "bonus") == 0 ||
 		strcmp(arg, "all") == 0)
 		return true;
-	for (uint8_t i = 0; i < 12; ++i)
+	for (uint8_t i = 0; i < FUNCTION_COUNT; ++i)
 	{
 		if (strcmp(arg, functions[i].name) == 0)
 			return true;
@@ -30,7 +32,7 @@ execute_arg(const char *arg, char *const *envp)
 	if (strcmp(arg, "all") == 0)
 		type = ALL;
 
-	for (uint8_t i = 0; i < 12; ++i)
+	for (uint8_t i = 0; i < FUNCTION_COUNT; ++i)
 	{
 		if (type == CUSTOM && strcmp(arg, functions[i].name) != 0)
 			continue;

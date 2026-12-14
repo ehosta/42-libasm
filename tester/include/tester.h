@@ -23,6 +23,7 @@ typedef enum FunctionID
 	FT_LIST_PUSH_FRONT,
 	FT_LIST_SIZE,
 	FT_LIST_SORT,
+	FT_LIST_REMOVE_IF,
 	FT_SIMD_MEMCHR
 } FunctionID_t;
 
@@ -80,6 +81,10 @@ static const Function_t functions[] = {// Mandatory part
 										.is_bonus = true,
 										.enable_malloc = false,
 										.id = FT_LIST_SORT},
+									   {.name = "ft_list_remove_if",
+										.is_bonus = true,
+										.enable_malloc = false,
+										.id = FT_LIST_REMOVE_IF},
 									   {.name = "ft_simd_memchr",
 										.is_bonus = true,
 										.enable_malloc = false,

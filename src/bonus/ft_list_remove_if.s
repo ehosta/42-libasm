@@ -1,6 +1,11 @@
-struc	s_list
+global	ft_list_remove_if
+section	.note.GNU-stack noalloc noexec nowrite progbits
 
+struc	s_list
 	.data:	resq	1
 	.next:	resq	1
-
 endstruc
+
+section	.text
+ft_list_remove_if:
+	ret

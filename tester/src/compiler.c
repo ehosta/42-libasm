@@ -148,7 +148,7 @@ int compile_test(const Function_t *fct, char *const *envp)
 	}
 	if (!fct->is_bonus && !mandatory_enabled)
 	{
-		bonus_enabled = true;
+		mandatory_enabled = true;
 		status = exec("make -C ../ all", envp, false);
 	}
 	if (status != 0 && status != 13)
