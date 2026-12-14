@@ -13,8 +13,10 @@
 // Subject: converts the initial portion of str, written in base, to an int.
 // It behaves like ft_atoi (the piscine one: leading whitespace, then any
 // number of '+' and '-', an odd number of '-' making the result negative),
-// except for the base. It returns 0 when the base is invalid: fewer than 2
-// characters, a duplicate character, or a '+', '-' or whitespace in it.
+// except for the base. It returns 0 when an argument is invalid. The subject
+// gives examples, not a full list: a base of fewer than 2 characters, with a
+// duplicate character, or with a '+', '-' or whitespace in it. A NULL str or
+// base is an invalid argument too.
 // Whitespace here is what isspace accepts in the C locale: ' ', \t, \n, \v,
 // \f, \r. Overflow past an int is undefined and not tested.
 extern int ft_atoi_base(char *str, char *base);
@@ -400,6 +402,22 @@ static bool atoi_base_too_short(void)
 		   atoi_is("-aaa", "a", 0) && atoi_is("1", "01", 1); // 2 is enough
 }
 
+// NULL str or base: 0, no crash.
+static bool atoi_null_args(void)
+{
+	char str[] = "42";
+	char base[] = DEC;
+	const int a = ft_atoi_base(NULL, base);
+	const int b = ft_atoi_base(str, NULL);
+	const int c = ft_atoi_base(NULL, NULL);
+
+	if (a || b || c)
+		fprintf(stderr,
+				"  (NULL, base)=%d (str, NULL)=%d (NULL, NULL)=%d, want 0\n",
+				a, b, c);
+	return !a && !b && !c;
+}
+
 // A '+', a '-' or a whitespace anywhere in base: inserted at every position
 // of "0123456789".
 static bool atoi_base_forbidden_chars(void)
@@ -582,6 +600,7 @@ int main(void)
 	ASSERT("ft_atoi_base empty or blank str", isolated(atoi_empty_str));
 	ASSERT("ft_atoi_base invalid: base too short",
 		   isolated(atoi_base_too_short));
+	ASSERT("ft_atoi_base invalid: NULL str or base", isolated(atoi_null_args));
 	ASSERT("ft_atoi_base invalid: sign or whitespace in base",
 		   isolated(atoi_base_forbidden_chars));
 	ASSERT("ft_atoi_base invalid: duplicates in base",

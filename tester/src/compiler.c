@@ -125,7 +125,7 @@ load_linking_command(const Function_t *fct, char *const *envp)
 	if (clang_output != NULL)
 		free(clang_output);
 
-	int status = exec(final, envp, false);
+	int status = exec(final, envp, true);
 	free(final);
 	if (status)
 		return E_TEST_NOT_FOUND;
@@ -144,12 +144,12 @@ int compile_test(const Function_t *fct, char *const *envp)
 	if (fct->is_bonus && !bonus_enabled)
 	{
 		bonus_enabled = true;
-		status = exec("make -C ../ bonus", envp, false);
+		status = exec("make -C ../ bonus", envp, true);
 	}
 	if (!fct->is_bonus && !mandatory_enabled)
 	{
 		mandatory_enabled = true;
-		status = exec("make -C ../ all", envp, false);
+		status = exec("make -C ../ all", envp, true);
 	}
 	if (status != 0 && status != 13)
 		return status;
