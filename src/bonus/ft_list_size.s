@@ -8,4 +8,14 @@ endstruc
 
 section	.text
 ft_list_size:
+	xor	rax, rax
+
+.loop:
+	test	rdi, rdi
+	jz	.done
+	inc	rax
+	mov	rdi, [rdi + s_list.next]
+	jmp	.loop
+
+.done:
 	ret
