@@ -7,22 +7,22 @@ section	.text
 ft_calloc:
 	push	rbp
 	mov	rbp, rsp
-	sub	rsp, 8
+	sub	rsp, 16
 
 	mov	rax, rsi
 	mul	rdi
 	jc	.overflow
 
+	mov	[rbp - 8], rax
 	mov	rdi, rax
-	push	rdi
 	call	malloc wrt ..plt
 	test	rax, rax
 	je	.done
 
 	mov	rcx, rax
-	xor	rax, rax
+	xor	eax, eax
 
-	pop	rdi
+	mov	rdi, [rbp - 8]
 
 .loop:
 	cmp	rax, rdi
@@ -39,10 +39,7 @@ ft_calloc:
 	ret
 
 .overflow:
-	mov	rax, 12
-	push	rax
 	call	__errno_location wrt ..plt
-	pop	rdx
-	mov	[rax], rdx
+	mov	dword [rax], 12
 	xor	rax, rax
 	jmp	.done
